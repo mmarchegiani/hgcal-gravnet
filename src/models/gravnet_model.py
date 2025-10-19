@@ -3,8 +3,8 @@ import torch.nn as nn
 from torch import Tensor
 from torch_scatter import scatter_min, scatter_max, scatter_mean
 
-from torch_cmspepr import GravNetConv
-from torch_cmspepr.objectcondensation import scatter_count
+from models.gravnet_conv import GravNetConv
+from loss.objectcondensation import scatter_count
 
 from typing import Tuple, Union, List
 

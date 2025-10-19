@@ -8,11 +8,14 @@ import torch
 from torch_geometric.data import DataLoader
 import torch.nn.functional as F
 
-from torch_cmspepr.gravnet_model import GravnetModelWithNoiseFilter
-import torch_cmspepr.objectcondensation as oc
+#from torch_cmspepr.gravnet_model import GravnetModelWithNoiseFilter
+from models.gravnet_model import GravnetModelWithNoiseFilter
+#import torch_cmspepr.objectcondensation as oc
+import loss.objectcondensation as oc
 
-from datasets import tau_dataset
-from lrscheduler import CyclicLRWithRestarts
+from dataset.dataset import tau_dataset
+#from lrscheduler import CyclicLRWithRestarts
+from optimization.lr_scheduler import CyclicLRWithRestarts
 
 from torch.utils.tensorboard import SummaryWriter
 
