@@ -127,7 +127,7 @@ class GravnetModel(nn.Module):
         postgn_dense_modules = nn.ModuleList()
         for i in range(self.n_postgn_dense_blocks):
             postgn_dense_modules.extend([
-                nn.Linear(4*96 if i==0 else 128, 128),
+                nn.Linear(self.n_gravnet_blocks*96 if i==0 else 128, 128),
                 nn.ReLU(),
                 nn.BatchNorm1d(128),
                 ])
@@ -155,7 +155,7 @@ class GravnetModel(nn.Module):
             x = gravnet_block(x, batch)
             x_gravnet_per_block.append(x)
         x = torch.cat(x_gravnet_per_block, dim=-1)
-        assert x.size() == (x.size(0), 4*96)
+        assert x.size() == (x.size(0), self.n_gravnet_blocks*96)
         assert x.device == device
 
         x = self.postgn_dense(x)
@@ -183,12 +183,11 @@ class NoiseFilterModel(nn.Module):
             nn.Linear(32, 16),
             nn.ReLU(),
             nn.Linear(16, 2),
-            nn.LogSoftmax()
+            nn.LogSoftmax(dim=-1)
             )
 
     def forward(self, x: Tensor) -> Tensor:
         return self.network(x)
-
 
 class GravnetModelWithNoiseFilter(nn.Module):
 
